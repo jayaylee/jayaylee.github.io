@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231D5C86'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='28' fill='white'%3EJL%3C/text%3E%3C/svg%3E">
+<style>/* base reset */:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Jaehoon Lee</title>
+<meta name="description" content="Personal academic homepage: about, CV, publications and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;600&display=swap">
+<style>
+/* Layout: two columns on desktop — a sticky identity card on the left (who / how to reach),
+   a reading column on the right (about → news → publications → CV). Stacks to one column on phones. */
+:root {
+  --bg: #F5F6F8;
+  --surface: #FFFFFF;
+  --fg: #16191E;
+  --muted: #5A6270;
+  --line: #DCE0E6;
+  --accent: #1D5C86;
+  --accent-soft: #E3EDF4;
+  --mark: #FCEFC7;
+
+  --f-display: "Schibsted Grotesk", "Noto Sans KR", system-ui, sans-serif;
+  --f-body: "Source Serif 4", "Noto Sans KR", Georgia, serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --f-kr: "Noto Sans KR", system-ui, sans-serif;
+
+  --step--1: 0.8125rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.15rem;
+
+  --label-col: 128px; /* left label column shared by News and Education */
+  --thumb-col: 280px; /* figure thumbnail column in Publications (overview figures are wide) */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1115; --surface: #151A20; --fg: #E5E8ED; --muted: #97A0AD; --line: #262D36;
+    --accent: #79B4DE; --accent-soft: #1A2A37; --mark: #3A3216; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1115; --surface: #151A20; --fg: #E5E8ED; --muted: #97A0AD; --line: #262D36;
+  --accent: #79B4DE; --accent-soft: #1A2A37; --mark: #3A3216; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: var(--step-0); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+b, strong { font-weight: 700; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+
+.sample-note {
+  max-width: 1120px; margin: 16px auto 0; padding: 10px 14px;
+  font-family: var(--f-kr); font-size: var(--step--1); color: var(--fg);
+  background: var(--mark); border-radius: 6px;
+}
+
+.wrap {
+  max-width: 1120px; margin: 0 auto; padding-block: 48px 72px;
+  display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; align-items: start;
+}
+
+/* ---------- Identity card ---------- */
+.id { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 32px); display: grid; gap: 22px; justify-items: center; text-align: center; }
+/* Portrait: a round card; clicking flips it over to the ID photo on the back. */
+.portrait {
+  width: 184px; aspect-ratio: 1; max-width: 100%; border-radius: 50%;
+  padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer;
+  perspective: 700px;
+  font-family: var(--f-display); font-weight: 600; font-size: 2.6rem;
+}
+.portrait:disabled { cursor: default; }
+.portrait .flip {
+  position: relative; display: block; width: 100%; height: 100%;
+  transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, .7, .2, 1);
+}
+.portrait[aria-pressed="true"] .flip { transform: rotateY(180deg); }
+.portrait .face {
+  position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+  display: grid; place-items: center; background: var(--accent-soft);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.portrait .back { transform: rotateY(180deg); background: #FFFFFF; } /* ID photo has a white ground */
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .portrait .flip { transition: none; } }
+.id h1 { font-size: var(--step-3); line-height: 1.1; font-weight: 700; }
+.id .native { font-family: var(--f-kr); color: var(--muted); font-size: var(--step-0); margin-top: 4px; }
+.role { font-family: var(--f-display); font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
+.role strong { color: var(--fg); font-weight: 600; }
+
+/* Contact: a row of round icon buttons (links open in a new tab; email copies its address) */
+.contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; margin: 0; list-style: none; }
+.ic {
+  width: 40px; height: 40px; display: grid; place-items: center; padding: 0;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  cursor: pointer; text-decoration: none; transition: color .15s, border-color .15s;
+}
+.ic:hover { color: var(--accent); border-color: var(--accent); }
+.ic svg { width: 18px; height: 18px; display: block; }
+.ic-txt { font: 700 0.8rem/1 var(--f-display); letter-spacing: 0.02em; }
+
+.nav { display: flex; flex-wrap: wrap; justify-content: center; justify-self: stretch; gap: 6px 16px; font-family: var(--f-display); font-size: 0.9rem; border-top: 1px solid var(--line); padding-top: 18px; }
+.nav a { color: var(--muted); text-decoration: none; }
+.nav a:hover { color: var(--accent); }
+
+/* ---------- Reading column ---------- */
+main { display: grid; gap: 64px; min-width: 0; }
+section { display: grid; gap: 20px; min-width: 0; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.sec-head h2 { font-size: var(--step-1); font-weight: 600; }
+.sec-head .aside { font-family: var(--f-mono); font-size: var(--step--1); color: var(--muted); }
+/* every small mono link (section-side links and per-paper links) underlines only on hover */
+.sec-head .aside a { text-decoration: none; }
+.sec-head .aside a:hover { text-decoration: underline; }
+
+.about p { margin: 0; }
+.about { gap: 14px; }
+.interests { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; padding: 0; list-style: none; }
+.interests li { font-family: var(--f-display); font-size: 0.82rem; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+
+.news { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.news li { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); gap: 18px; }
+.date { font-family: var(--f-mono); font-size: var(--step--1); color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
+
+/* Publications */
+/* Selected / All: one segmented switch instead of a row of filter pills */
+.filters { display: inline-flex; justify-self: start; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: 999px; }
+.filters button {
+  font: 500 0.82rem var(--f-display); color: var(--muted); background: transparent;
+  border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer;
+}
+.filters button:hover:not(:disabled) { color: var(--fg); }
+.filters button:disabled { opacity: .45; cursor: default; }
+.filters .n { opacity: .6; font-variant-numeric: tabular-nums; }
+.filters button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.pub { min-width: 0; } /* text-only entries; the figure opens from the [Figure] link */
+.pub-side { min-width: 0; }
+.pub-body { display: grid; gap: 4px; min-width: 0; }
+.pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.thumb {
+  display: block; width: 100%; max-width: 100%; padding: 0; overflow: hidden; cursor: zoom-in;
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.thumb img { display: block; width: 100%; height: auto; }
+.thumb:hover { border-color: var(--accent); box-shadow: 0 2px 10px rgb(0 0 0 / .08); }
+.thumb.empty { display: grid; place-items: center; aspect-ratio: 16 / 9; background: var(--accent-soft); border-color: transparent; cursor: default; }
+.thumb.empty span { font-family: var(--f-display); font-weight: 600; font-size: 1.3rem; color: var(--accent); }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+  background: rgb(10 12 16 / .84);
+  padding: max(20px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.lightbox figure { margin: 0; display: grid; gap: 12px; justify-items: center; max-width: min(1200px, 100%); }
+.lightbox img { max-width: 100%; max-height: 80vh; background: #FFFFFF; border-radius: 6px; }
+.lightbox figcaption { color: #E5E8ED; font: 500 0.9rem/1.45 var(--f-display); text-align: center; max-width: 70ch; }
+.lb-close {
+  position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px));
+  width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgb(255 255 255 / .14); color: #FFFFFF; font-size: 1.4rem; line-height: 1;
+}
+.lb-close:hover { background: rgb(255 255 255 / .26); }
+.venue {
+  font-family: var(--f-mono); font-size: 0.72rem; font-weight: 500; line-height: 1.3; letter-spacing: 0.02em;
+  padding: 3px 8px; border-radius: 4px; color: var(--accent); background: var(--accent-soft);
+}
+.status { font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); }
+.pub h3 { text-wrap: wrap; font-family: var(--f-body); font-weight: 600; font-size: 1.05rem; line-height: 1.4; letter-spacing: 0; margin-top: 2px; }
+.authors { font-size: 0.95rem; color: var(--muted); }
+.authors .me { color: var(--fg); font-weight: 700; }
+.where { font-style: italic; font-size: 0.95rem; }
+.where b { font-weight: 700; }
+.tldr { font-size: 0.95rem; line-height: 1.55; margin: 6px 0 0; }
+.badge { font-family: var(--f-display); font-size: 0.72rem; font-weight: 600; color: #8A4B00; background: var(--mark); padding: 2px 7px; border-radius: 3px; }
+:root[data-theme="dark"] .badge { color: var(--fg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .badge { color: var(--fg); } }
+.links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-family: var(--f-mono); font-size: var(--step--1); }
+.links a, .links button { color: var(--accent); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: none; }
+.links a:hover, .links button:hover { text-decoration: underline; }
+.bib { margin: 8px 0 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font: 0.75rem/1.5 var(--f-mono); overflow-x: auto; white-space: pre; }
+.eq-note { font-size: var(--step--1); color: var(--muted); margin: 0; }
+
+/* CV */
+.cv-group { display: grid; gap: 12px; }
+.cv-group h3 { font-family: var(--f-mono); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.cv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cv-list li { display: grid; grid-template-columns: var(--label-col) minmax(0, 1fr); gap: 18px; }
+.cv-what { font-family: var(--f-body); font-weight: 600; font-size: 1.05rem; line-height: 1.4; }
+.cv-where { color: var(--muted); font-size: 0.95rem; }
+.cv-detail { font-size: 0.92rem; margin-top: 2px; }
+.cv-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; font: 600 0.88rem var(--f-display);
+  padding: 8px 14px; border-radius: 6px; background: var(--accent); color: var(--bg); text-decoration: none;
+}
+
+.contact-block p { margin: 0; max-width: 60ch; }
+footer { font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translateX(-50%);
+  background: var(--fg); color: var(--bg); font: 500 0.82rem var(--f-display); padding: 8px 14px; border-radius: 6px;
+}
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-block: 32px 56px; }
+  .id { position: static; }
+  .portrait { width: 140px; font-size: 2rem; }
+}
+@media (max-width: 520px) {
+  .pub, .cv-list li { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pub-side { max-width: 280px; }
+  .news li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+</style>
+</head>
+<body>
+<div id="sampleNote" class="sample-note" hidden></div>
+
+<div class="wrap">
+  <aside class="id" aria-label="Profile">
+    <button type="button" class="portrait" id="portrait" aria-pressed="false"></button>
+    <div>
+      <h1 id="name"></h1>
+      <div class="native" id="nativeName"></div>
+    </div>
+    <div class="role" id="role"></div>
+    <ul class="contact" id="contact" aria-label="Contact"></ul>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="about" id="about">
+      <div class="sec-head"><h2>About</h2></div>
+      <div id="bio" style="display:grid;gap:14px"></div>
+      <ul class="interests" id="interests" aria-label="Research interests"></ul>
+    </section>
+
+    <section id="news">
+      <div class="sec-head"><h2>News</h2></div>
+      <ul class="news" id="newsList"></ul>
+    </section>
+
+    <section id="publications">
+      <div class="sec-head">
+        <h2>Publications</h2>
+        <span class="aside" id="scholarLink"></span>
+      </div>
+      <div class="filters" role="group" aria-label="Filter publications" id="filters"></div>
+      <div id="pubList" style="display:grid;gap:14px"></div>
+      <p class="eq-note">* equal contribution</p>
+    </section>
+
+    <section id="education">
+      <div class="sec-head">
+        <h2>Education</h2>
+        <span class="aside" id="cvActions"></span>
+      </div>
+      <div id="cvBody" style="display:grid;gap:32px"></div>
+    </section>
+
+    <footer id="footer"></footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure" hidden>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
+</div>
+
+<script>
+/* ===================================================================
+   여기만 고치면 페이지 전체가 바뀝니다. (Edit only this block.)
+   =================================================================== */
+const SITE = {
+  sample: false,
+
+  name: "Jaehoon Lee",
+  nativeName: "",
+  initials: "JL",
+  photo: "photo-casual.jpg", // 대표 사진 (비워두면 이니셜 표시)
+  photoBack: "photo-id.jpg", // 클릭하면 뒤집혀 보이는 사진 (비워두면 뒤집기 없음)
+  role: "<strong>Seoul National University</strong><br>Data Science &amp; AI Lab (DSAIL)<br>Advisor: Prof. Sungroh Yoon",
+
+  contact: [
+    { k: "Email", v: "jhcaptain7@snu.ac.kr", copy: true, href: "mailto:jhcaptain7@snu.ac.kr" },
+    { k: "CV", soon: "CV is being updated and will be posted soon." }, // 준비되면 { k: "CV", v: "CV (PDF)", href: "cv.pdf" } 로
+    { k: "Scholar", v: "Google Scholar", href: "https://scholar.google.com/citations?user=jrEMx68AAAAJ" },
+    { k: "GitHub", v: "github.com/jayaylee", href: "https://github.com/jayaylee" },
+    { k: "LinkedIn", v: "linkedin.com/in/jayaylee", href: "https://www.linkedin.com/in/jayaylee" },
+  ],
+
+  bio: [
+    "I am a Ph.D. student in the Interdisciplinary Program in Artificial Intelligence at Seoul National University, advised by Prof. Sungroh Yoon in the Data Science &amp; Artificial Intelligence Laboratory (DSAIL).",
+    "My research is on efficient inference for <b>multimodal large language models</b>, and more recently for <b>vision-language-action (VLA) models</b>, with the goal of running these models within the memory and latency budgets of real devices. More broadly, I am interested in all aspects of <b>on-device AI</b>.",
+    "So far I have mainly worked on <b>training-free</b> compression: visual token pruning, low-bit quantization, and sparse attention. Recently I have become increasingly interested in <b>training-based</b> approaches, compressing models through post-training methods such as <b>knowledge distillation</b>.",  ],
+  interests: ["Multimodal LLMs", "Vision-Language-Action Models", "Token Pruning", "Quantization", "Sparse Attention", "Knowledge Distillation", "On-Device AI"],
+
+  news: [
+    { date: "2026.11", text: "Our paper on calibrating how much VLMs should rely on query relevance for visual token pruning was accepted to <b>AAAI 2027</b>." },
+    { date: "2026.03", text: "Our paper on sample-adaptive, prominence-aware budgeting for visual token pruning in VLMs was released on <b>arXiv</b>." },
+    { date: "2026.02", text: "Our paper on redistributing attention sparsity by head sensitivity to accelerate VGGT was accepted to <b>CVPR 2026</b>." },
+    { date: "2026.01", text: "Our paper on accurate and efficient 8-bit post-training quantization for the state space duality of Mamba-2 was accepted to <b>ICLR 2026</b>." },
+    { date: "2024.12", text: "Our paper on superpixel tokenization for vision transformers that preserves semantic integrity in visual tokens was released on <b>arXiv</b>." },
+  ],
+
+  scholarUrl: "https://scholar.google.com/citations?user=jrEMx68AAAAJ",
+  me: "Jaehoon Lee", // 저자 목록에서 강조할 본인 이름
+
+  // type: "conference" | "journal" | "preprint" | "workshop"
+  publications: [
+    {
+      title: "How Far Should a VLM Rely on the Query? Calibrating the Reliability of Query Relevance for Visual Token Pruning",
+      authors: ["Jaehoon Lee", "Mingi Jung", "Eunji Kim", "Sungroh Yoon"],
+      venue: "AAAI", year: 2027, where: "Proceedings of the 41st AAAI Conference on Artificial Intelligence (AAAI 2027)",
+      tldr: "Query relevance helps pruning when the queried object is in the image and misleads when it is not. ReCaP measures how reliable it is for each VLM on a small unlabeled set and uses that score to weigh it against query-agnostic saliency.",
+      type: "conference", selected: true, short: "ReCaP", thumb: "thumbs/recap.jpg",
+      links: {},
+      bibtex: "@inproceedings{lee2027howfar,\n  title={How Far Should a VLM Rely on the Query? Calibrating the Reliability of Query Relevance for Visual Token Pruning},\n  author={Lee, Jaehoon and Jung, Mingi and Kim, Eunji and Yoon, Sungroh},\n  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},\n  year={2027}\n}"
+    },
+    {
+      title: "HeSS: Head Sensitivity Score for Sparsity Redistribution in VGGT",
+      authors: ["Yongsung Kim", "Wooseok Song", "Jaihyun Lew", "Hun Hwangbo", "Jaehoon Lee", "Sungroh Yoon"],
+      venue: "CVPR", year: 2026, where: "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR 2026)",
+      tldr: "Scores how sensitive each attention head of VGGT is to sparsification and redistributes the sparsity budget across heads to speed it up.",
+      type: "conference", thumb: "thumbs/hess.jpg",
+      links: { arXiv: "https://arxiv.org/abs/2603.25336", Code: "https://github.com/libary753/HeSS" },
+      bibtex: "@inproceedings{kim2026hess,\n  title={HeSS: Head Sensitivity Score for Sparsity Redistribution in VGGT},\n  author={Kim, Yongsung and Song, Wooseok and Lew, Jaihyun and Hwangbo, Hun and Lee, Jaehoon and Yoon, Sungroh},\n  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},\n  year={2026}\n}"
+    },
+    {
+      title: "SSDi8: Accurate and Efficient 8-bit Quantization for State Space Duality",
+      authors: ["Hyunwoo Kim", "Byoungchan Ko", "Minseok Kang", "Minwoo Kim", "Dongjin Lee", "Jaehoon Lee", "Sungroh Yoon", "Dahuin Jung"],
+      venue: "ICLR", year: 2026, where: "The Fourteenth International Conference on Learning Representations (ICLR 2026)",
+      tldr: "Accurate and efficient 8-bit post-training quantization for the state space duality (SSD) layer of Mamba-2.",
+      type: "conference", thumb: "thumbs/ssdi8.svg",
+      links: { arXiv: "https://arxiv.org/abs/2608.21952" },
+      bibtex: "@inproceedings{kim2026ssdi8,\n  title={SSDi8: Accurate and Efficient 8-bit Quantization for State Space Duality},\n  author={Kim, Hyunwoo and Ko, Byoungchan and Kang, Minseok and Kim, Minwoo and Lee, Dongjin and Lee, Jaehoon and Yoon, Sungroh and Jung, Dahuin},\n  booktitle={International Conference on Learning Representations (ICLR)},\n  year={2026}\n}"
+    },
+    {
+      title: "Balancing Saliency and Coverage: Semantic Prominence-Aware Budgeting for Visual Token Compression in VLMs",
+      authors: ["Jaehoon Lee", "Mingi Jung", "Soohyuk Jang", "Seungryong Yoo", "Dahuin Jung", "Sungroh Yoon"],
+      venue: "arXiv", year: 2026, where: "arXiv preprint arXiv:2603.14892, 2026",
+      tldr: "How much to favor salient tokens over broad coverage depends on the image. PromPrune estimates per image how concentrated semantic prominence is and splits the token budget between the two accordingly.",
+      type: "preprint", selected: true, thumb: "thumbs/promprune.jpg",
+      links: { arXiv: "https://arxiv.org/abs/2603.14892", Code: "https://github.com/jayaylee/PromPrune" },
+      bibtex: "@article{lee2026balancing,\n  title={Balancing Saliency and Coverage: Semantic Prominence-Aware Budgeting for Visual Token Compression in VLMs},\n  author={Lee, Jaehoon and Jung, Mingi and Jang, Soohyuk and Yoo, Seungryong and Jung, Dahuin and Yoon, Sungroh},\n  journal={arXiv preprint arXiv:2603.14892},\n  year={2026}\n}"
+    },
+    {
+      title: "Superpixel Tokenization for Vision Transformers: Preserving Semantic Integrity in Visual Tokens",
+      authors: ["Jaihyun Lew*", "Soohyuk Jang*", "Jaehoon Lee*", "Seungryong Yoo", "Eunji Kim", "Saehyung Lee", "Jisoo Mok", "Siwon Kim", "Sungroh Yoon"],
+      venue: "arXiv", year: 2024, status: "Under review", where: "arXiv preprint arXiv:2412.04680, 2024",
+      tldr: "Replaces fixed square patches with superpixel tokens so that each visual token covers one semantically coherent region.",
+      type: "preprint", selected: true, thumb: "thumbs/suit.jpg",
+      links: { arXiv: "https://arxiv.org/abs/2412.04680", Code: "https://github.com/jangsoohyuk/SuiT" },
+      bibtex: "@article{lew2024superpixel,\n  title={Superpixel Tokenization for Vision Transformers: Preserving Semantic Integrity in Visual Tokens},\n  author={Lew, Jaihyun and Jang, Soohyuk and Lee, Jaehoon and Yoo, Seungryong and Kim, Eunji and Lee, Saehyung and Mok, Jisoo and Kim, Siwon and Yoon, Sungroh},\n  journal={arXiv preprint arXiv:2412.04680},\n  year={2024}\n}"
+    },
+  ],
+
+  cvUrl: "", // 비워두면 'Full CV' 링크가 사라집니다 (CV 준비되면 "cv.pdf")
+  cv: [
+    { group: "", items: [
+      { when: "2022 – Aug. 2028 (expected)", what: "Ph.D., Artificial Intelligence", where: "Seoul National University, Seoul", detail: "Integrated M.Sc./Ph.D., Interdisciplinary Program in Artificial Intelligence", advisor: "Prof. Sungroh Yoon" },
+      { when: "2016 – 2022", what: "B.Sc., Electrical Engineering", where: "Korea University, Seoul" },
+    ]},
+  ],
+
+  contactText: "I'm always glad to talk about efficient multimodal models, on-device AI, or possible collaborations. Email is the fastest way to reach me.",
+  updated: "December 2026",
+};
+
+/* ================= rendering (수정할 필요 없음) ================= */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function toast(msg, ms = 1600) {
+  const t = $("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), ms);
+}
+async function copyText(text, label) {
+  try { await navigator.clipboard.writeText(text); toast(label + " copied"); }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); toast(label + " copied"); } catch (_) { toast("Select the text to copy"); }
+    ta.remove();
+  }
+}
+
+const ICONS = {
+  CV: `<span class="ic-txt" aria-hidden="true">CV</span>`,
+  Email: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>`,
+  Scholar: `<svg viewBox="1.5 3.5 21 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5L12 14z"/><path d="M6 11.8V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.2"/><path d="M22 9.5V15"/></svg>`,
+  GitHub: `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`,
+  LinkedIn: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`,
+};
+
+function renderContact(el) {
+  el.innerHTML = SITE.contact.map((c, i) => {
+    const icon = ICONS[c.k] || esc(c.k.slice(0, 1));
+    if (c.soon) return `<li><button type="button" class="ic" data-soon="${i}" aria-label="${esc(c.k)} (coming soon)" title="${esc(c.k)} · coming soon">${icon}</button></li>`;
+    return c.copy
+      ? `<li><button type="button" class="ic" data-copy="${i}" aria-label="Copy ${esc(c.k)} address" title="${esc(c.k)} · click to copy">${icon}</button></li>`
+      : `<li><a class="ic" href="${esc(c.href)}" target="_blank" rel="noopener" aria-label="${esc(c.k)}" title="${esc(c.k)}">${icon}</a></li>`;
+  }).join("");
+}
+
+function render() {
+  if (SITE.sample) {
+    $("sampleNote").hidden = false;
+    $("sampleNote").textContent = "예시 내용입니다. 이름, 소개, 논문, 경력, 연락처를 알려주시면 이 자리에 채워 넣습니다.";
+  }
+  const pt = $("portrait"), canFlip = !!(SITE.photo && SITE.photoBack);
+  const front = SITE.photo ? `<img src="${esc(SITE.photo)}" alt="">` : esc(SITE.initials);
+  const back = canFlip ? `<span class="face back"><img src="${esc(SITE.photoBack)}" alt=""></span>` : "";
+  pt.innerHTML = `<span class="flip"><span class="face front">${front}</span>${back}</span>`;
+  pt.disabled = !canFlip;
+  pt.setAttribute("aria-label", canFlip ? `Photo of ${SITE.name}. Flip to see the other photo` : `Photo of ${SITE.name}`);
+  if (canFlip) pt.title = "Click to flip";
+  $("name").textContent = SITE.name;
+  $("nativeName").textContent = SITE.nativeName || "";
+  $("nativeName").hidden = !SITE.nativeName;
+  $("role").innerHTML = SITE.role;
+  renderContact($("contact"));
+
+  $("bio").innerHTML = SITE.bio.map((p) => `<p>${p}</p>`).join("");
+  $("interests").innerHTML = SITE.interests.map((t) => `<li>${esc(t)}</li>`).join("");
+  $("newsList").innerHTML = SITE.news.map((n) => `<li><span class="date">${esc(n.date)}</span><span>${n.text}</span></li>`).join("");
+  if (SITE.scholarUrl) $("scholarLink").innerHTML = `<a href="${esc(SITE.scholarUrl)}" target="_blank" rel="noopener">Full list on Google Scholar ↗</a>`;
+
+  renderFilters(); renderPubs();
+
+  $("cvActions").innerHTML = SITE.cvUrl ? `<a href="${esc(SITE.cvUrl)}" target="_blank" rel="noopener">Full CV (PDF) ↗</a>` : "";
+  $("cvBody").innerHTML = SITE.cv.map((g) => `
+    <div class="cv-group">${g.group ? `<h3>${esc(g.group)}</h3>` : ""}
+      <ul class="cv-list">${g.items.map((it) => `
+        <li><span class="date">${esc(it.when)}</span>
+          <div><div class="cv-what">${esc(it.what)}</div>
+            <div class="cv-where">${esc(it.where || "")}</div>
+            ${it.detail ? `<div class="cv-detail">${esc(it.detail)}</div>` : ""}
+            ${it.advisor ? `<div class="cv-detail">Advisor: ${esc(it.advisor)}</div>` : ""}</div></li>`).join("")}
+      </ul></div>`).join("");
+
+  $("footer").textContent = `© ${new Date().getFullYear()} ${SITE.name} · Last updated ${SITE.updated}`;
+}
+
+/* Publications */
+const FILTERS = [
+  { id: "all", label: "All", test: () => true },
+  { id: "conference", label: "Conference", test: (p) => p.type === "conference" },
+  { id: "journal", label: "Journal", test: (p) => p.type === "journal" },
+  { id: "preprint", label: "Preprint", test: (p) => p.type === "preprint" },
+];
+let current = "all"; // every visit starts on All
+
+function renderFilters() {
+  $("filters").innerHTML = FILTERS.map((f) => {
+    const n = SITE.publications.filter(f.test).length;
+    return `<button type="button" id="f-${f.id}" data-f="${f.id}" aria-pressed="${f.id === current}"${n ? "" : " disabled"}>${f.label} <span class="n">${n}</span></button>`;
+  }).join("");
+}
+
+function authorHtml(a) {
+  const plain = a.replace(/[*†]/g, "").trim();
+  const html = esc(a);
+  return plain === SITE.me ? `<span class="me">${html}</span>` : html;
+}
+
+// Formal venue line, with the short form (e.g. "AAAI 2027") in bold so it scans like a tag.
+function whereHtml(p) {
+  const short = `${p.venue} ${p.year}`;
+  let h = esc(p.where || short).replace(esc(short), `<b>${esc(short)}</b>`);
+  if (p.status) h += ` · ${esc(p.status)}`;
+  if (p.award) h += ` <span class="badge">${esc(p.award)}</span>`;
+  return h;
+}
+
+function renderPubs() {
+  const f = FILTERS.find((x) => x.id === current) || FILTERS[0];
+  const list = SITE.publications.map((p, i) => ({ ...p, _i: i })).filter(f.test).sort((a, b) => b.year - a.year);
+  $("pubList").innerHTML = `
+    <ul class="pubs">${list.map((p) => `
+      <li class="pub">
+        <div class="pub-body">
+          <h3>${esc(p.title)}</h3>
+          <div class="authors">${p.authors.map(authorHtml).join(", ")}</div>
+          <div class="where">${whereHtml(p)}</div>
+          ${p.tldr ? `<p class="tldr">${esc(p.tldr)}</p>` : ""}
+          <div class="links">
+            ${p.thumb ? `<button type="button" data-fig="${p._i}" aria-label="Show figure from ${esc(p.title)}">[Figure]</button>` : ""}
+            ${Object.entries(p.links || {}).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">[${esc(k)}]</a>`).join("")}
+            ${p.bibtex ? `<button type="button" data-bib="${p._i}" aria-expanded="false">[BibTeX]</button>` : ""}
+          </div>
+          <pre class="bib" id="bib-${p._i}" hidden></pre>
+        </div>
+      </li>`).join("")}
+    </ul>`;
+}
+
+function closeFig() { $("lightbox").hidden = true; $("lbImg").removeAttribute("src"); }
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("lightbox").hidden) closeFig(); });
+
+document.addEventListener("click", (e) => {
+  const lb = $("lightbox");
+  if (!lb.hidden) { if (!e.target.closest("#lbImg")) closeFig(); return; }
+  const pf = e.target.closest("#portrait");
+  if (pf) {
+    if (!pf.disabled) pf.setAttribute("aria-pressed", String(pf.getAttribute("aria-pressed") !== "true"));
+    return;
+  }
+  const tb = e.target.closest("[data-fig]");
+  if (tb) {
+    const p = SITE.publications[+tb.dataset.fig];
+    $("lbImg").src = p.thumb; $("lbImg").alt = "Figure from " + p.title;
+    $("lbCap").textContent = p.title;
+    lb.hidden = false; $("lbClose").focus(); return;
+  }
+  const fb = e.target.closest("[data-f]");
+  if (fb) {
+    current = fb.dataset.f;
+    renderFilters(); renderPubs(); return;
+  }
+  const bb = e.target.closest("[data-bib]");
+  if (bb) {
+    const i = +bb.dataset.bib, pre = $("bib-" + i), open = pre.hidden;
+    pre.textContent = SITE.publications[i].bibtex; pre.hidden = !open;
+    bb.setAttribute("aria-expanded", String(open));
+    if (open) copyText(SITE.publications[i].bibtex, "BibTeX");
+    return;
+  }
+  const sb = e.target.closest("[data-soon]");
+  if (sb) { toast(SITE.contact[+sb.dataset.soon].soon, 2800); return; }
+  const cb = e.target.closest("[data-copy]");
+  if (cb) { const c = SITE.contact[+cb.dataset.copy]; copyText(c.v, c.v); }
+});
+
+render();
+</script>
+</body>
+</html>
