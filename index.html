@@ -124,6 +124,7 @@ main { display: grid; gap: 64px; min-width: 0; }
 section { display: grid; gap: 20px; min-width: 0; }
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
 .sec-head h2 { font-size: var(--step-1); font-weight: 600; }
+.sec-head .emo { margin-right: 0.4em; font-weight: 400; }
 .sec-head .aside { font-family: var(--f-mono); font-size: var(--step--1); color: var(--muted); }
 /* every small mono link (section-side links and per-paper links) underlines only on hover */
 .sec-head .aside a { text-decoration: none; }
@@ -254,19 +255,19 @@ footer { font-family: var(--f-mono); font-size: 0.72rem; color: var(--muted); bo
 
   <main>
     <section class="about" id="about">
-      <div class="sec-head"><h2>About</h2></div>
+      <div class="sec-head"><h2><span class="emo" aria-hidden="true">👋</span>About</h2></div>
       <div id="bio" style="display:grid;gap:14px"></div>
       <ul class="interests" id="interests" aria-label="Research interests"></ul>
     </section>
 
     <section id="news">
-      <div class="sec-head"><h2>News</h2></div>
+      <div class="sec-head"><h2><span class="emo" aria-hidden="true">📢</span>News</h2></div>
       <ul class="news" id="newsList"></ul>
     </section>
 
     <section id="publications">
       <div class="sec-head">
-        <h2>Publications</h2>
+        <h2><span class="emo" aria-hidden="true">📝</span>Publications</h2>
         <span class="aside" id="scholarLink"></span>
       </div>
       <div class="filters" role="group" aria-label="Filter publications" id="filters"></div>
@@ -322,10 +323,10 @@ const SITE = {
   interests: ["Multimodal LLMs", "Vision-Language-Action Models", "Token Pruning", "Quantization", "Sparse Attention", "Knowledge Distillation", "On-Device AI"],
 
   news: [
-    { date: "2026.11", text: "Our paper on calibrating how much VLMs should rely on query relevance for visual token pruning was accepted to <b>AAAI 2027</b>. 🎉" },
+    { date: "2026.11", text: "Our paper on calibrating how much VLMs should rely on query relevance for visual token pruning was accepted to <b>AAAI 2027</b>." },
     { date: "2026.03", text: "Our paper on sample-adaptive, prominence-aware budgeting for visual token pruning in VLMs was released on <b>arXiv</b>." },
-    { date: "2026.02", text: "Our paper on redistributing attention sparsity by head sensitivity to accelerate VGGT was accepted to <b>CVPR 2026</b>. 🎉" },
-    { date: "2026.01", text: "Our paper on accurate and efficient 8-bit post-training quantization for the state space duality of Mamba-2 was accepted to <b>ICLR 2026</b>. 🎉" },
+    { date: "2026.02", text: "Our paper on redistributing attention sparsity by head sensitivity to accelerate VGGT was accepted to <b>CVPR 2026</b>." },
+    { date: "2026.01", text: "Our paper on accurate and efficient 8-bit post-training quantization for the state space duality of Mamba-2 was accepted to <b>ICLR 2026</b>." },
     { date: "2024.12", text: "Our paper on superpixel tokenization for vision transformers that preserves semantic integrity in visual tokens was released on <b>arXiv</b>." },
   ],
 
