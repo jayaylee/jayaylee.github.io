@@ -324,6 +324,7 @@ const SITE = {
 
   news: [
     { date: "2026.11", text: "Our paper on calibrating how much VLMs should rely on query relevance for visual token pruning was accepted to <b>AAAI 2027</b>." },
+    { date: "2026.09", text: "Our paper on residual-restoring sparse attention for 3D vision transformers was released on <b>arXiv</b>." },
     { date: "2026.03", text: "Our paper on sample-adaptive, prominence-aware budgeting for visual token pruning in VLMs was released on <b>arXiv</b>." },
     { date: "2026.02", text: "Our paper on redistributing attention sparsity by head sensitivity to accelerate VGGT was accepted to <b>CVPR 2026</b>." },
     { date: "2026.01", text: "Our paper on accurate and efficient 8-bit post-training quantization for the state space duality of Mamba-2 was accepted to <b>ICLR 2026</b>." },
@@ -343,6 +344,15 @@ const SITE = {
       type: "conference", selected: true, short: "ReCaP", thumb: "thumbs/recap.jpg",
       links: {},
       bibtex: "@inproceedings{lee2027howfar,\n  title={How Far Should a VLM Rely on the Query? Calibrating the Reliability of Query Relevance for Visual Token Pruning},\n  author={Lee, Jaehoon and Jung, Mingi and Kim, Eunji and Yoon, Sungroh},\n  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},\n  year={2027}\n}"
+    },
+    {
+      title: "ReSS: Residual-Restoring Sparse Attention for 3D Vision Transformers",
+      authors: ["Yongsung Kim", "Jaehoon Lee", "Minjun Park", "Wooseok Song", "Hun Hwangbo", "Sungroh Yoon"],
+      venue: "arXiv", year: 2026, where: "arXiv preprint arXiv:2609.35593, 2026",
+      tldr: "Chooses which attention blocks of a 3D vision transformer to drop by how far each one shifts the residual stream, not by its attention probability, so performance holds up at higher sparsity.",
+      type: "preprint",
+      links: { arXiv: "https://arxiv.org/abs/2609.35593", Code: "https://github.com/libary753/ReSS" },
+      bibtex: "@article{kim2026ress,\n  title={ReSS: Residual-Restoring Sparse Attention for 3D Vision Transformers},\n  author={Kim, Yongsung and Lee, Jaehoon and Park, Minjun and Song, Wooseok and Hwangbo, Hun and Yoon, Sungroh},\n  journal={arXiv preprint arXiv:2609.35593},\n  year={2026}\n}"
     },
     {
       title: "HeSS: Head Sensitivity Score for Sparsity Redistribution in VGGT",
