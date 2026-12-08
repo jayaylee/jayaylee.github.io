@@ -521,7 +521,6 @@ function renderPubs() {
           <div class="where">${whereHtml(p)}</div>
           ${p.tldr ? `<p class="tldr">${esc(p.tldr)}</p>` : ""}
           <div class="links">
-            ${p.thumb ? `<button type="button" data-fig="${p._i}" aria-label="Show figure from ${esc(p.title)}">[Figure]</button>` : ""}
             ${Object.entries(p.links || {}).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">[${esc(k)}]</a>`).join("")}
             ${p.bibtex ? `<button type="button" data-bib="${p._i}" aria-expanded="false">[BibTeX]</button>` : ""}
           </div>
