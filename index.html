@@ -98,7 +98,17 @@ h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; lette
 }
 .portrait .back { transform: rotateY(180deg); background: #FFFFFF; } /* ID photo has a white ground */
 .portrait img { width: 100%; height: 100%; object-fit: cover; }
-@media (prefers-reduced-motion: reduce) { .portrait .flip { transition: none; } }
+/* Hint that the portrait flips: a small turn-and-wobble every few seconds until the first click */
+@keyframes peek {
+  0%, 70%, 100% { transform: rotateY(0deg); }
+  76% { transform: rotateY(28deg); }
+  82% { transform: rotateY(-14deg); }
+  88% { transform: rotateY(7deg); }
+  94% { transform: rotateY(-3deg); }
+}
+.portrait.hint:not([aria-pressed="true"]) .flip { animation: peek 4.5s ease-in-out 1.2s infinite; }
+.portrait.hint:hover .flip { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .portrait .flip { transition: none; } .portrait.hint .flip { animation: none; } }
 .id h1 { font-size: var(--step-3); line-height: 1.1; font-weight: 700; }
 .id .native { font-family: var(--f-kr); color: var(--muted); font-size: var(--step-0); margin-top: 4px; }
 .role { font-family: var(--f-display); font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
@@ -449,6 +459,7 @@ function render() {
   const back = canFlip ? `<span class="face back"><img src="${esc(SITE.photoBack)}" alt=""></span>` : "";
   pt.innerHTML = `<span class="flip"><span class="face front">${front}</span>${back}</span>`;
   pt.disabled = !canFlip;
+  pt.classList.toggle("hint", canFlip);
   pt.setAttribute("aria-label", canFlip ? `Photo of ${SITE.name}. Flip to see the other photo` : `Photo of ${SITE.name}`);
   if (canFlip) pt.title = "Click to flip";
   $("name").textContent = SITE.name;
@@ -538,7 +549,10 @@ document.addEventListener("click", (e) => {
   if (!lb.hidden) { if (!e.target.closest("#lbImg")) closeFig(); return; }
   const pf = e.target.closest("#portrait");
   if (pf) {
-    if (!pf.disabled) pf.setAttribute("aria-pressed", String(pf.getAttribute("aria-pressed") !== "true"));
+    if (!pf.disabled) {
+      pf.classList.remove("hint"); // stop the hint once the visitor has found the flip
+      pf.setAttribute("aria-pressed", String(pf.getAttribute("aria-pressed") !== "true"));
+    }
     return;
   }
   const tb = e.target.closest("[data-fig]");
