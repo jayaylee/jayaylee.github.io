@@ -106,9 +106,10 @@ h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; lette
   88% { transform: rotateY(7deg); }
   94% { transform: rotateY(-3deg); }
 }
-.portrait.hint:not([aria-pressed="true"]) .flip { animation: peek 4.5s ease-in-out 1.2s infinite; }
-.portrait.hint:hover .flip { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .portrait .flip { transition: none; } .portrait.hint .flip { animation: none; } }
+.portrait .wob { display: block; width: 100%; height: 100%; transform-style: preserve-3d; }
+.portrait.hint .wob { animation: peek 4.5s ease-in-out 1.2s infinite; }
+.portrait.hint:hover .wob { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .portrait .flip { transition: none; } .portrait.hint .wob { animation: none; } }
 .id h1 { font-size: var(--step-3); line-height: 1.1; font-weight: 700; }
 .id .native { font-family: var(--f-kr); color: var(--muted); font-size: var(--step-0); margin-top: 4px; }
 .role { font-family: var(--f-display); font-size: 0.95rem; line-height: 1.5; color: var(--muted); }
@@ -457,7 +458,7 @@ function render() {
   const pt = $("portrait"), canFlip = !!(SITE.photo && SITE.photoBack);
   const front = SITE.photo ? `<img src="${esc(SITE.photo)}" alt="">` : esc(SITE.initials);
   const back = canFlip ? `<span class="face back"><img src="${esc(SITE.photoBack)}" alt=""></span>` : "";
-  pt.innerHTML = `<span class="flip"><span class="face front">${front}</span>${back}</span>`;
+  pt.innerHTML = `<span class="wob"><span class="flip"><span class="face front">${front}</span>${back}</span></span>`;
   pt.disabled = !canFlip;
   pt.classList.toggle("hint", canFlip);
   pt.setAttribute("aria-label", canFlip ? `Photo of ${SITE.name}. Flip to see the other photo` : `Photo of ${SITE.name}`);
@@ -550,7 +551,14 @@ document.addEventListener("click", (e) => {
   const pf = e.target.closest("#portrait");
   if (pf) {
     if (!pf.disabled) {
-      pf.classList.remove("hint"); // stop the hint once the visitor has found the flip
+      const wob = pf.querySelector(".wob");
+      if (pf.classList.contains("hint") && wob) {
+        // stop the hint once the visitor has found the flip, easing back from wherever the wobble was
+        const cur = getComputedStyle(wob).transform;
+        pf.classList.remove("hint");
+        wob.style.transform = cur; void wob.offsetWidth;
+        wob.style.transition = "transform .3s ease-out"; wob.style.transform = "none";
+      }
       pf.setAttribute("aria-pressed", String(pf.getAttribute("aria-pressed") !== "true"));
     }
     return;
