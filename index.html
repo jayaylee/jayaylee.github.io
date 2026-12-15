@@ -321,7 +321,7 @@ const SITE = {
 
   contact: [
     { k: "Email", v: "jhcaptain7@snu.ac.kr", copy: true, href: "mailto:jhcaptain7@snu.ac.kr" },
-    { k: "CV", soon: "CV is being updated and will be posted soon." }, // 준비되면 { k: "CV", v: "CV (PDF)", href: "cv.pdf" } 로
+    { k: "CV", v: "CV (PDF)", href: "cv.pdf" }, // 준비 중일 땐 { k: "CV", soon: "CV is being updated and will be posted soon." }
     { k: "Scholar", v: "Google Scholar", href: "https://scholar.google.com/citations?user=jrEMx68AAAAJ" },
     { k: "GitHub", v: "github.com/jayaylee", href: "https://github.com/jayaylee" },
     { k: "LinkedIn", v: "linkedin.com/in/jayaylee", href: "https://www.linkedin.com/in/jayaylee" },
@@ -403,7 +403,7 @@ const SITE = {
     },
   ],
 
-  cvUrl: "", // 비워두면 'Full CV' 링크가 사라집니다 (CV 준비되면 "cv.pdf")
+  cvUrl: "cv.pdf", // 비워두면 'Full CV' 링크가 사라집니다
   cv: [
     { group: "", items: [
       { when: "2022 – Aug. 2028 (expected)", what: "Ph.D., Artificial Intelligence", where: "Seoul National University, Seoul", detail: "Integrated M.Sc./Ph.D., Interdisciplinary Program in Artificial Intelligence", advisor: "Prof. Sungroh Yoon" },
